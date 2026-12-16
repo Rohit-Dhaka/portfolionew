@@ -239,11 +239,11 @@ export default function Skills() {
               direction="right"
               speed={42}
             />
-<<<<<<< HEAD
+
           )}
-=======
-          )}   
->>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
+
+          
+
         </motion.div>
       </div>
       {/* Marquee styles */}

@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-
-=======
->>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
 import { useRef } from "react";
 
 import Navbar from "./components/Navbar";
@@ -21,7 +17,6 @@ export default function App() {
 
       <main
         ref={scrollContainerRef}
-<<<<<<< HEAD
         className="hide-scrollbar"
       >
         <section id="home">
@@ -44,31 +39,12 @@ export default function App() {
           <Contact />
         </section>
 
-=======
-        className="snap-container hide-scrollbar"
-      >
-        <section id="home" className="snap-section">
-          <Hero scrollContainerRef={scrollContainerRef} />
-        </section>
 
-        <section id="about" className="snap-section">
-          <About />
-        </section>
 
-        <section id="skills" className="snap-section">
-          <Skills />
-        </section>
+ 
 
-        <section id="projects" className="snap-section">
-          <Projects />
-        </section>
 
-        <section id="contact" className="snap-section">
-          <Contact />
-        </section>
 
-        {/* Footer */}
->>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
         <Footer />
       </main>
     </>
