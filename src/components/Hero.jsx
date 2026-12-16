@@ -200,7 +200,7 @@ export default function Hero({ scrollContainerRef }) {
     return () => clearInterval(interval);
   }, []);
 
-<<<<<<< HEAD
+
   // Reset downloaded state
   useEffect(() => {
     if (!isDownloaded) return;
@@ -217,8 +217,7 @@ export default function Hero({ scrollContainerRef }) {
     setIsDownloaded(true);
   };
 
-=======
->>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
+
   // Scroll animation linked to main container
   const { scrollYProgress } = useScroll({
     container: scrollContainerRef,
@@ -500,8 +499,8 @@ export default function Hero({ scrollContainerRef }) {
             />
           </motion.a>
         </motion.div>
-<<<<<<< HEAD
-=======
+
+
       </motion.div>
 
       {/* Scroll indicator */}
@@ -529,7 +528,7 @@ export default function Hero({ scrollContainerRef }) {
 
           <span className="h-7 w-[1px] bg-gradient-to-b from-accent to-transparent sm:h-8" />
         </motion.a>
->>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
+
       </motion.div>
     </section>
   );
