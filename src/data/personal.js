@@ -1,4 +1,6 @@
 
+import Profile from '../assets/images/Profile.png'
+import CVLink from '../assets/pdf/Rohit-resume.pdf'
 export const personal = {
   // ==============================
   // BASIC INFORMATION
@@ -18,8 +20,8 @@ export const personal = {
   // HERO IMAGES (3 FIXED IMAGES)
   // ==============================
   images: {
-    heroOne:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBvq26wOg0Zi4H-gLYQKJsHN1IhEoteb3j2cn9u__ifA&s=10",
+    heroOne: Profile , 
+      // "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBvq26wOg0Zi4H-gLYQKJsHN1IhEoteb3j2cn9u__ifA&s=10",
 
     heroTwo:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDkrBKMJLJcd6UL3M_7afCJ6yVyxBK_JN0JfxjP_Sbsg&s=10",
@@ -141,7 +143,7 @@ export const personal = {
   // ==============================
   // RESUME / CV
   // ==============================
-  cvLink: "/Rohit-Dhaka-CV.pdf",
+  cvLink: CVLink,
 
   // ==============================
   // HERO BUTTONS
@@ -154,7 +156,7 @@ export const personal = {
 
     secondary: {
       label: "Download CV",
-      href: "/Rohit-Dhaka-CV.pdf",
+      href: CVLink,
     },
   },
 
@@ -163,6 +165,6 @@ export const personal = {
   // ==============================
   footer: {
     copyright: "© 2026 Rohit Dhaka. All rights reserved.",
-    madeWith: "Designed & developed with ❤️",
+    madeWith: "Designed & developed with ",
   },
 };

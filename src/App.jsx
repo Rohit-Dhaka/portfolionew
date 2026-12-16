@@ -1,3 +1,4 @@
+
 import { useRef } from "react";
 
 import Navbar from "./components/Navbar";
@@ -17,29 +18,28 @@ export default function App() {
 
       <main
         ref={scrollContainerRef}
-        className="snap-container hide-scrollbar"
+        className="hide-scrollbar"
       >
-        <section id="home" className="snap-section">
+        <section id="home">
           <Hero scrollContainerRef={scrollContainerRef} />
         </section>
 
-        <section id="about" className="snap-section">
+        <section id="about">
           <About />
         </section>
 
-        <section id="skills" className="snap-section">
+        <section id="skills">
           <Skills />
         </section>
 
-        <section id="projects" className="snap-section">
+        <section id="projects">
           <Projects />
         </section>
 
-        <section id="contact" className="snap-section">
+        <section id="contact">
           <Contact />
         </section>
 
-        {/* Footer */}
         <Footer />
       </main>
     </>

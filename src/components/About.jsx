@@ -22,7 +22,7 @@ function Word({ children, progress, range }) {
   );
 }
 
-// Actual image cards (same overlapping style as original)
+// Actual image cards
 const photos = [
   {
     src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85",
@@ -74,9 +74,9 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#0b0b0d] text-white py-16 sm:py-18 lg:py-20 "
+      className="relative overflow-hidden bg-[#0b0b0d] py-16 text-white sm:py-18 lg:py-20"
     >
-      {/* Ambient orange light - no grid */}
+      {/* Ambient light */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
           animate={{
@@ -110,14 +110,15 @@ export default function About() {
       <div className="relative mx-auto grid w-[min(1100px,92%)] items-center gap-16 md:grid-cols-[1.2fr_1fr] md:gap-14">
 
         {/* Left content */}
-        <div className="relative z-10">
+        <div className="relative z-10 text-center md:text-left">
+
           {/* Section label */}
           <motion.span
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent"
+            className="mb-5 flex items-center justify-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent md:justify-start"
           >
             <span className="h-px w-8 bg-accent" />
             About me
@@ -140,7 +141,7 @@ export default function About() {
           {/* Scroll animated paragraph */}
           <p
             ref={textRef}
-            className="max-w-2xl font-body text-lg font-semibold leading-snug tracking-tight sm:text-[1.65rem] lg:text-[2rem]"
+            className="mx-auto max-w-2xl font-body text-lg font-semibold leading-snug tracking-tight sm:text-[1.65rem] lg:text-[2rem] md:mx-0"
           >
             {words.map((w, i) => (
               <Word
@@ -164,14 +165,14 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
             whileHover={{ x: 5 }}
-            className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-neutral-400 transition-colors hover:text-accent"
+            className="mt-7 inline-flex items-center justify-center gap-2 text-sm font-medium text-neutral-400 transition-colors hover:text-accent"
           >
             Explore my work
             <ArrowUpRight size={16} />
           </motion.a>
 
           {/* Stats */}
-          <div className="mt-12 grid grid-cols-3 gap-4 border-t border-white/10 pt-7 sm:mt-14 sm:gap-8">
+          <div className="mt-12 grid grid-cols-3 gap-3 border-t border-white/10 pt-7 text-center sm:mt-14 sm:gap-8 md:text-left">
             {stats.map(([n, l], i) => (
               <motion.div
                 key={l}
@@ -182,6 +183,7 @@ export default function About() {
                   duration: 0.6,
                   delay: i * 0.15,
                 }}
+                className="flex flex-col items-center md:items-start"
               >
                 <h3 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
                   {n}
@@ -195,12 +197,12 @@ export default function About() {
           </div>
         </div>
 
-        {/* Right image section - original overlapping layout */}
+        {/* Right image section */}
         <div
           ref={photoRef}
-          className="relative mx-auto h-[390px] w-full max-w-[480px] sm:h-[470px]"
+          className="relative mx-auto h-[340px] w-full max-w-[480px] sm:h-[470px]"
         >
-          {/* Soft glow behind images */}
+          {/* Soft glow */}
           <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-[100px]" />
 
           {photos.map((p, i) => (
@@ -236,10 +238,14 @@ export default function About() {
                   damping: 18,
                 },
               }}
-              className="absolute w-[200px] overflow-hidden rounded-xl border border-white/10 bg-[#171719] p-2.5 pb-8 shadow-2xl shadow-black/40 sm:w-[250px] sm:p-3 sm:pb-10"
+              className={`absolute w-[170px] overflow-hidden rounded-xl border border-white/10 bg-[#171719] p-2 pb-7 shadow-2xl shadow-black/40 sm:w-[250px] sm:p-3 sm:pb-10 ${
+                i === 0
+                  ? "left-[2%] sm:left-0"
+                  : "left-[40%] sm:left-[38%]"
+              }`}
             >
               {/* Actual image */}
-              <div className="relative h-[200px] overflow-hidden rounded-lg sm:h-[250px]">
+              <div className="relative h-[170px] overflow-hidden rounded-lg sm:h-[250px]">
                 <motion.img
                   src={p.src}
                   alt={p.cap}
@@ -254,15 +260,13 @@ export default function About() {
               </div>
 
               {/* Image caption */}
-              <small className="mt-3 block text-center text-sm text-neutral-400">
+              <small className="mt-3 block text-center text-xs text-neutral-400 sm:text-sm">
                 {p.cap}
               </small>
             </motion.div>
           ))}
         </div>
       </div>
-
-   
     </section>
   );
 }

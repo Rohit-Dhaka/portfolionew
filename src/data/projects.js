@@ -2,7 +2,7 @@ export const fullStackProjects = [
   {
     id: "01",
     title: "Shop Ease",
-    desc: "A complete e-commerce platform featuring product discovery, search, shopping cart, secure checkout, user authentication, order management, and a powerful admin dashboard.",
+    desc: "A complete e-commerce platform featuring product discovery, search, shopping cart, secure checkout, user authentication, order management, and a powerful admin dashboard. ",
     tags: ["React", "Node.js", "Express", "MongoDB"],
     gradient: "linear-gradient(160deg, #c1121f, #3a0a0f)",
     image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1200&q=80",

@@ -96,8 +96,8 @@ export default function Footer() {
 
           {phone && (
             <a
-              href={`tel:${phone.replace(/\s/g, "")}`}
-              className="group inline-flex items-center gap-2.5 text-sm text-slate-300 transition-colors hover:text-white"
+              href={`tel:${phone.replace(/\s/g, "")}`}              
+              className="group inline-flex items-center gap-2.5 text-sm text-slate-300 transition-colors duration-300 hover:text-accent"
             >
               <Phone
                 size={18}

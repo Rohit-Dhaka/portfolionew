@@ -62,9 +62,7 @@ function SkillChip({ skill, group }) {
   const logo = getLogo(skill.name);
 
   return (
-    <div
-      className="skill-marquee-card group/card flex shrink-0 items-center gap-3 rounded-xl border border-[#e9e7e2] bg-white px-4 py-3 transition-all duration-300 hover:border-neutral-400 hover:bg-[#fafafa]"
-    >
+    <div className="skill-marquee-card group/card flex shrink-0 items-center gap-3 rounded-xl border border-[#e9e7e2] bg-white px-4 py-3 transition-all duration-300 hover:border-neutral-400 hover:bg-[#fafafa]">
       <div className="relative grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f5f5f3] p-2 transition-transform duration-300 group-hover/card:-rotate-3 group-hover/card:scale-105">
         <img
           src={`https://cdn.simpleicons.org/${logo}`}
@@ -76,6 +74,7 @@ function SkillChip({ skill, group }) {
             e.currentTarget.nextElementSibling.style.display = "grid";
           }}
         />
+
         <span
           style={{ display: "none" }}
           className="absolute inset-0 place-items-center text-[11px] font-bold text-ink"
@@ -88,6 +87,7 @@ function SkillChip({ skill, group }) {
         <span className="whitespace-nowrap text-sm font-semibold text-ink">
           {skill.name}
         </span>
+
         <span className="whitespace-nowrap text-[9px] uppercase tracking-[0.12em] text-neutral-400">
           {group.title}
         </span>
@@ -100,7 +100,7 @@ function SkillChip({ skill, group }) {
   );
 }
 
-function MarqueeRow({ skills, direction = "left", speed = 35 })  {
+function MarqueeRow({ skills, direction = "left", speed = 35 }) {
   if (!skills.length) return null;
 
   const duplicated = [...skills, ...skills];
@@ -123,7 +123,6 @@ function MarqueeRow({ skills, direction = "left", speed = 35 })  {
             key={`${item.groupId}-${item.skill.name}-${i}`}
             skill={item.skill}
             group={item.group}
-            index={i}
           />
         ))}
       </motion.div>
@@ -144,8 +143,12 @@ export default function Skills() {
     const frontendIds = ["frontend", "ui"];
 
     return {
-      firstRow: all.filter((item) => frontendIds.includes(item.groupId)),
-      secondRow: all.filter((item) => !frontendIds.includes(item.groupId)),
+      firstRow: all.filter((item) =>
+        frontendIds.includes(item.groupId)
+      ),
+      secondRow: all.filter(
+        (item) => !frontendIds.includes(item.groupId)
+      ),
       total: all.length,
     };
   }, []);
@@ -163,11 +166,12 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"
+          className="mb-10 flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:items-end sm:text-left"
         >
-          <div>
-            <div className="mb-3 flex items-center gap-2">
+          <div className="flex flex-col items-center sm:items-start">
+            <div className="mb-3 flex items-center justify-center gap-2 sm:justify-start">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">
                 Skills & Technologies
               </span>
@@ -178,8 +182,8 @@ export default function Skills() {
             </h2>
           </div>
 
-          <div className="flex items-end justify-between gap-5">
-            <p className="max-w-[340px] text-sm leading-7 text-neutral-500">
+          <div className="flex items-center justify-center sm:justify-end">
+            <p className="max-w-[340px] text-center text-sm leading-7 text-neutral-500 sm:text-right">
               The tools and technologies I use to build modern websites,
               applications and digital experiences.
             </p>
@@ -195,13 +199,17 @@ export default function Skills() {
           className="overflow-hidden rounded-[24px] border border-[#e8e6e0] bg-white py-6 sm:py-8"
         >
           {/* Top info */}
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
-            <div className="flex items-center gap-2.5">
+          <div className="mb-6 flex flex-col items-center justify-center gap-4 px-5 text-center sm:flex-row sm:justify-between sm:text-left sm:px-8">
+            <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:items-center">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-white">
                 <Sparkles size={15} />
               </span>
+
               <div>
-                <p className="text-xs font-bold text-ink">Tech Stack</p>
+                <p className="text-xs font-bold text-ink">
+                  Tech Stack
+                </p>
+
                 <p className="mt-0.5 text-[10px] text-neutral-400">
                   Tools I work & build with
                 </p>
@@ -231,19 +239,16 @@ export default function Skills() {
               direction="right"
               speed={42}
             />
-          )}   
+          )}
         </motion.div>
-
-    
       </div>
+
       {/* Marquee styles */}
       <style>{`
         .skill-marquee:hover .skill-marquee-card {
           transition-duration: 250ms;
         }
-        .skill-marquee:hover > div {
-          animation-play-state: paused;
-        }
+
         .skill-marquee {
           -webkit-mask-image: linear-gradient(
             to right,

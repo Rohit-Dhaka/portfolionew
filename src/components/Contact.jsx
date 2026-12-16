@@ -139,7 +139,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative bg-[#f8f7f4] py-16 sm:py-18 lg:py-20"
+      className="relative bg-[#f8f7f4] py-16 sm:py-18 lg:py-20  px-4 "
     >
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -296,8 +296,7 @@ export default function Contact() {
           <div className="mt-3 flex justify-center sm:mt-5">
             <motion.button
               type="submit"
-              disabled={status === "sending"}
-              whileHover={status !== "sending" ? { y: -3 } : {}}
+              disabled={status === "sending"}              
               whileTap={status !== "sending" ? { scale: 0.97 } : {}}
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#171717] px-8 py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 sm:px-10"
             >
@@ -334,7 +333,7 @@ export default function Contact() {
           <motion.p
             custom={4}
             variants={up}
-            className="mt-2 text-center text-xs text-[#99948c]"
+            className=" text-center text-xs text-[#99948c]"
           >
             Typically respond within 24–48 hours.
           </motion.p>

@@ -5,7 +5,8 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight, Download } from "lucide-react";
+
+import { ArrowUpRight, ArrowDownToLine, Check } from "lucide-react";
 
 import { personal } from "../data/personal";
 
@@ -185,6 +186,9 @@ export default function Hero({ scrollContainerRef }) {
   // Dynamic role state
   const [roleIndex, setRoleIndex] = useState(0);
 
+  // CV download state
+  const [isDownloaded, setIsDownloaded] = useState(false);
+
   // Change role every 2.5 seconds
   useEffect(() => {
     if (roles.length <= 1) return;
@@ -195,6 +199,22 @@ export default function Hero({ scrollContainerRef }) {
 
     return () => clearInterval(interval);
   }, []);
+
+  // Reset downloaded state
+  useEffect(() => {
+    if (!isDownloaded) return;
+
+    const timeout = setTimeout(() => {
+      setIsDownloaded(false);
+    }, 2500);
+
+    return () => clearTimeout(timeout);
+  }, [isDownloaded]);
+
+  // CV download handler
+  const handleCvDownload = () => {
+    setIsDownloaded(true);
+  };
 
   // Scroll animation linked to main container
   const { scrollYProgress } = useScroll({
@@ -337,9 +357,7 @@ export default function Hero({ scrollContainerRef }) {
               className="h-9 w-9 rounded-xl sm:h-14 sm:w-14 md:h-[4.2rem] md:w-[4.2rem]"
             />
 
-            <motion.span variants={wordVariants}>
-              {personal.name}
-            </motion.span>
+            <motion.span variants={wordVariants}>{personal.name}</motion.span>
           </span>
 
           {/* Line 2 */}
@@ -396,7 +414,7 @@ export default function Hero({ scrollContainerRef }) {
           {personal.shortIntro}
         </motion.p>
 
-        {/* CTA buttons */}
+        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -406,76 +424,79 @@ export default function Hero({ scrollContainerRef }) {
           }}
           className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4"
         >
-          {/* View projects */}
+          {/* Download CV */}
+          <motion.a
+            href={personal.cvLink}
+            download="Rohit-Dhaka-CV.pdf"
+            onClick={handleCvDownload}
+            whileHover={{ y: 0, scale: 1 }}
+            whileTap={{ y: 0, scale: 1 }}
+            className="group inline-flex min-w-[155px] items-center justify-center gap-3 rounded-full bg-ink px-5 py-3 text-white transition-colors duration-300 hover:bg-accent sm:py-3.5"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={isDownloaded ? "downloaded" : "download"}
+                initial={{ opacity: 0, y: -5 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 5 }}
+                transition={{ duration: 0.2 }}
+                className="font-body text-sm font-medium"
+              >
+                {isDownloaded
+                  ? "Downloaded"
+                  : personal.heroButtons.secondary.label}
+              </motion.span>
+            </AnimatePresence>
+
+            <AnimatePresence mode="wait" initial={false}>
+              {isDownloaded ? (
+                <motion.span
+                  key="check"
+                  initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <Check
+                    size={17}
+                    className="text-green-400"
+                    strokeWidth={2.5}
+                  />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="download-icon"
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ArrowDownToLine
+                    size={17}
+                    className="transition-transform duration-300 group-hover:translate-y-1"
+                  />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.a>
+
+          {/* View Projects */}
           <motion.a
             href={personal.heroButtons.primary.href}
-            whileHover={{
-              y: -4,
-              scale: 1.03,
-            }}
-            whileTap={{
-              scale: 0.97,
-            }}
-            className="group inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 text-white transition-shadow hover:shadow-xl hover:shadow-black/10 sm:py-3.5"
+            whileTap={{ scale: 0.97 }}
+            className="group inline-flex items-center gap-3 rounded-full px-5 py-3 border border-line bg-white/70  backdrop-blur-xl text-ink transition-colors duration-300 hover:bg-accent hover:text-white sm:py-3.5"
           >
             <span className="font-body text-sm font-medium">
               {personal.heroButtons.primary.label}
             </span>
 
             <ArrowUpRight
-              size={17}
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              size={19}
+              strokeWidth={1.8}
+              className="transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </motion.a>
-
-          {/* Download CV */}
-          <motion.a
-            href={personal.heroButtons.secondary.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{
-              y: -4,
-              scale: 1.03,
-            }}
-            whileTap={{
-              scale: 0.97,
-            }}
-            className="group inline-flex items-center gap-3 rounded-full border border-line bg-white/70 px-5 py-3 text-ink backdrop-blur-xl transition-colors hover:border-ink sm:py-3.5"
-          >
-            <Download size={16} />
-
-            <span className="font-body text-sm font-medium">
-              {personal.heroButtons.secondary.label}
-            </span>
-          </motion.a>
         </motion.div>
-      </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.1 }}
-        className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2"
-      >
-        <motion.a
-          href="#about"
-          className="flex flex-col items-center gap-2 text-neutral-400"
-          animate={{
-            y: [0, 6, 0],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <span className="font-body text-[10px] uppercase tracking-[0.25em]">
-            Scroll to explore
-          </span>
-
-          <span className="h-7 w-[1px] bg-gradient-to-b from-accent to-transparent sm:h-8" />
-        </motion.a>
       </motion.div>
     </section>
   );
