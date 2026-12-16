@@ -74,7 +74,11 @@ export default function About() {
   return (
     <section
       id="about"
+<<<<<<< HEAD
       className="relative overflow-hidden bg-[#0b0b0d] py-16 text-white sm:py-18 lg:py-20"
+=======
+      className="relative overflow-hidden bg-[#0b0b0d] text-white py-16 sm:py-18 lg:py-20 "
+>>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
     >
       {/* Ambient light */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

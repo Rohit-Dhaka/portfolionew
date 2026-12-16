@@ -200,6 +200,7 @@ export default function Hero({ scrollContainerRef }) {
     return () => clearInterval(interval);
   }, []);
 
+<<<<<<< HEAD
   // Reset downloaded state
   useEffect(() => {
     if (!isDownloaded) return;
@@ -216,6 +217,8 @@ export default function Hero({ scrollContainerRef }) {
     setIsDownloaded(true);
   };
 
+=======
+>>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
   // Scroll animation linked to main container
   const { scrollYProgress } = useScroll({
     container: scrollContainerRef,
@@ -497,6 +500,36 @@ export default function Hero({ scrollContainerRef }) {
             />
           </motion.a>
         </motion.div>
+<<<<<<< HEAD
+=======
+      </motion.div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.1 }}
+        className="absolute bottom-0 left-1/2 z-10 -translate-x-1/2"
+      >
+        <motion.a
+          href="#about"
+          className="flex flex-col items-center gap-2 text-neutral-400"
+          animate={{
+            y: [0, 6, 0],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <span className="font-body text-[10px] uppercase tracking-[0.25em]">
+            Scroll to explore
+          </span>
+
+          <span className="h-7 w-[1px] bg-gradient-to-b from-accent to-transparent sm:h-8" />
+        </motion.a>
+>>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
       </motion.div>
     </section>
   );

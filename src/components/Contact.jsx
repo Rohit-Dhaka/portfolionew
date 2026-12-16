@@ -139,7 +139,11 @@ export default function Contact() {
   return (
     <section
       id="contact"
+<<<<<<< HEAD
       className="relative bg-[#f8f7f4] py-16 sm:py-18 lg:py-20  px-4 "
+=======
+      className="relative bg-[#f8f7f4] py-16 sm:py-18 lg:py-20"
+>>>>>>> a6807da2d762f4812f16735ba0521acc9e0070a0
     >
       {/* Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
